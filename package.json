@@ -1,0 +1,105 @@
+{
+  "name": "dsh-vscode-chat",
+  "displayName": "DeepSeek Harness Chat",
+  "description": "Claude Code 风格的侧边聊天面板，由 DeepSeek Harness (dsh web) 驱动：在 VSCode 侧栏内嵌完整的 DSH 智能体界面。",
+  "version": "0.1.3",
+  "publisher": "bingchengle",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bingchengle/deepseek-harness-vscode.git"
+  },
+  "homepage": "https://github.com/bingchengle/deepseek-harness-vscode#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "AI"
+  ],
+  "keywords": [
+    "deepseek",
+    "harness",
+    "agent",
+    "chat",
+    "claude-code"
+  ],
+  "activationEvents": [
+    "onView:dsh.chatView",
+    "onCommand:dsh.openChat",
+    "onCommand:dsh.restartServer",
+    "onCommand:dsh.openInBrowser",
+    "onCommand:dsh.moveToRightSide"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dsh",
+          "title": "DSH Chat",
+          "icon": "media/deepseek.svg"
+        }
+      ]
+    },
+    "views": {
+      "dsh": [
+        {
+          "type": "webview",
+          "id": "dsh.chatView",
+          "name": "Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "dsh.openChat",
+        "title": "DSH: 打开侧边聊天",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "dsh.restartServer",
+        "title": "DSH: 重启服务",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "dsh.openInBrowser",
+        "title": "DSH: 在浏览器中打开",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "dsh.moveToRightSide",
+        "title": "DSH: 移动到右侧辅助侧边栏",
+        "icon": "$(arrow-right)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "dsh.restartServer",
+          "when": "view == dsh.chatView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "dsh.openInBrowser",
+          "when": "view == dsh.chatView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "dsh.moveToRightSide",
+          "when": "view == dsh.chatView",
+          "group": "navigation@3"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "check": "node --check src/extension.js && node --check src/dshServer.js && node --check src/panel.js",
+    "pack": "powershell -NoProfile -ExecutionPolicy Bypass -File ./pack.ps1"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "^1.85.0"
+  }
+}

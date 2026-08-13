@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <!-- DeepSeek 风格蓝鲸图标（手绘近似版，品牌蓝 #4D6BFE） -->
+  <ellipse cx="10" cy="14" rx="7.5" ry="4.6" fill="#4D6BFE"/>
+  <path d="M17.4 14 L22.8 8.2 C23.2 7.8 23.6 8.2 23.3 8.7 L21.6 14 L23.3 19.3 C23.6 19.8 23.2 20.2 22.8 19.8 Z" fill="#4D6BFE"/>
+  <circle cx="6.6" cy="12.4" r="0.9" fill="#ffffff"/>
+</svg>
